@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PETPAGLUS - Pet Adoption Management System">
+    <title>PETPAGLUS | Pet Adoption</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Animated floating paw background -->
+    <div class="animation-container">
+        <div class="floating-item" style="left: 5%; animation-duration: 12s;">🐾</div>
+        <div class="floating-item" style="left: 25%; animation-duration: 16s; animation-delay: 2s;">🐾</div>
+        <div class="floating-item" style="left: 45%; animation-duration: 10s; animation-delay: 1s;">🐾</div>
+        <div class="floating-item" style="left: 65%; animation-duration: 18s; animation-delay: 4s;">🐾</div>
+        <div class="floating-item" style="left: 85%; animation-duration: 14s;">🐾</div>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 1;">
+
+        <!-- Website header -->
+        <header>
+            <h1>PETPAGLUS 🐾</h1>
+
+            <!-- Navigation -->
+            <nav>
+                <a href="{{ url_for('index') }}">Available Pets</a>
+                <a href="{{ url_for('add_pet') }}">Add Pet</a>
+                <a href="{{ url_for('adopted_pets') }}">Adopted Pets</a>
+                <a href="{{ url_for('shelters') }}">Shelters</a>
+                <a href="{{ url_for('staff') }}">Staff</a>
+                <a href="{{ url_for('vaccinations') }}">Vaccinations</a>
+            </nav>
+        </header>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Page content -->
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 25px 0; margin-top: 30px;">
+            <p>PETPAGLUS 🐾 | Bringing Pets and People Together</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
